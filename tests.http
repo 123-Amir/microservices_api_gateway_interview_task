@@ -1,0 +1,66 @@
+### -------------------------------------------------------
+### 1. Obtain JWT Token
+###    Run this FIRST — the token is auto-captured as a
+###    variable for all subsequent requests.
+### -------------------------------------------------------
+# @name login
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+### -------------------------------------------------------
+### 2. Authenticated Request — Get All Tasks (via Gateway)
+###    Expected: 200 OK with task list
+### -------------------------------------------------------
+GET http://localhost:3000/tasks
+Authorization: Bearer {{login.response.body.token}}
+
+### -------------------------------------------------------
+### 3. Unauthenticated Request — Must return 401
+### -------------------------------------------------------
+GET http://localhost:3000/tasks
+
+### -------------------------------------------------------
+### 4. Non-registered Route — Must return 404 from Gateway
+### -------------------------------------------------------
+GET http://localhost:3000/unknown-route
+Authorization: Bearer {{login.response.body.token}}
+
+### -------------------------------------------------------
+### BONUS: Create a Task (via Gateway)
+### -------------------------------------------------------
+POST http://localhost:3000/tasks
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "Ship microservices assignment",
+  "description": "Finish and submit the coding assessment"
+}
+
+### -------------------------------------------------------
+### BONUS: Get Task by ID (via Gateway)
+### -------------------------------------------------------
+GET http://localhost:3000/tasks/1
+Authorization: Bearer {{login.response.body.token}}
+
+### -------------------------------------------------------
+### BONUS: Update Task (via Gateway)
+### -------------------------------------------------------
+PUT http://localhost:3000/tasks/1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### -------------------------------------------------------
+### BONUS: Delete Task (via Gateway)
+### -------------------------------------------------------
+DELETE http://localhost:3000/tasks/1
+Authorization: Bearer {{login.response.body.token}}
